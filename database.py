@@ -154,6 +154,28 @@ class ParcelDatabase:
         # 回傳搜尋結果
         return parcels
 
+
+    def delete_parcel(self, parcel_id):
+
+        # 連接資料庫
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+
+        # 刪除指定包裹
+        cursor.execute("""
+            DELETE FROM parcels
+            WHERE id = ?
+        """, (parcel_id,))
+
+        # 確認是否成功刪除
+        success = cursor.rowcount > 0
+
+        # 儲存並關閉資料庫
+        conn.commit()
+        conn.close()
+
+        return success
+
 # 獨立測試資料庫模組
 if __name__ == "__main__":
     db = ParcelDatabase()
