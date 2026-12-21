@@ -64,6 +64,10 @@ class ParcelWindow(QWidget):
         self.pickup_button = QPushButton("確認領取")
         self.pickup_button.clicked.connect(self.pickup_parcel)
 
+        # 刪除包裹按鈕
+        self.delete_button = QPushButton("刪除包裹")
+        self.delete_button.clicked.connect(self.delete_parcel)
+
         # 建立表單版面
         form_layout = QFormLayout()
         form_layout.addRow("住戶姓名：", self.name_input)
@@ -143,6 +147,7 @@ class ParcelWindow(QWidget):
         layout.addLayout(search_layout)
         layout.addWidget(self.table)
         layout.addWidget(self.pickup_button)
+        layout.addWidget(self.delete_button)
 
         # 套用版面
         self.setLayout(layout)
@@ -299,3 +304,60 @@ class ParcelWindow(QWidget):
         # 重新顯示所有包裹
         self.load_parcels()
 
+
+    def delete_parcel(self):
+
+        # 取得目前選取的資料列
+        row = self.table.currentRow()
+
+        if row == -1:
+            QMessageBox.warning(
+                self,
+                "操作錯誤",
+                "請先選擇要刪除的包裹！"
+            )
+            return
+
+        # 取得包裹 ID 及包裹編號
+        parcel_id = int(self.table.item(row, 0).text())
+        tracking = self.table.item(row, 4).text()
+
+        # 二次確認視窗
+        reply = QMessageBox.question(
+            self,
+            "刪除確認",
+            f"確定要刪除包裹 {tracking} 嗎？\n刪除後將無法復原！",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No
+        )
+
+        if reply != QMessageBox.Yes:
+            return
+
+        # 執行資料庫刪除功能
+        try:
+            success = self.db.delete_parcel(parcel_id)
+
+        except Exception as e:
+            QMessageBox.critical(
+                self,
+                "刪除失敗",
+                str(e)
+            )
+            return
+
+        if success:
+            QMessageBox.information(
+                self,
+                "刪除成功",
+                "包裹資料已刪除！"
+            )
+        else:
+            QMessageBox.warning(
+                self,
+                "刪除失敗",
+                "找不到指定的包裹！"
+            )
+
+        # 重新整理包裹列表
+        self.load_parcels()
