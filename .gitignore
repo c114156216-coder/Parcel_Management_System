@@ -1,0 +1,26 @@
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# SQLite and local data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# VS Code settings
+.vscode/
+
+# Sensitive information
+.env
+
+# Windows files
+Thumbs.db
+Desktop.ini
