@@ -94,8 +94,8 @@ PyQt5 及 SQLite 建立智慧社區包裹收發管理系統。
 | requirements.txt | Python 套件清單 | 已建立 |
 | .gitignore | Git 排除規則 | 已建立 |
 | README.md | 專案共同開發說明 | 已建立 |
-| docs/ai_prompts.md | AI 提示詞紀錄 | 規劃中 |
-| docs/test_report.md | 功能測試紀錄 | 規劃中 |
+| docs/ai_prompts.md | AI 提示詞紀錄 | 已建立 |
+| docs/test_report.md | 功能測試紀錄 | 已建立 |
 
 ## 六、資料庫欄位
 
