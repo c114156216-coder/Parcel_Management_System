@@ -176,6 +176,27 @@ class ParcelDatabase:
 
         return success
 
+    
+    def tracking_exists(self, tracking):
+
+        # 連接資料庫
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+
+        # 查詢是否存在相同包裹編號
+        cursor.execute("""
+            SELECT COUNT(*)
+            FROM parcels
+            WHERE tracking = ?
+        """, (tracking,))
+
+        count = cursor.fetchone()[0]
+
+        conn.close()
+
+        # 回傳是否存在
+        return count > 0
+
 # 獨立測試資料庫模組
 if __name__ == "__main__":
     db = ParcelDatabase()
