@@ -179,10 +179,19 @@ class ParcelWindow(QWidget):
             return
 
         # 將包裹資料寫入資料庫
+        
         try:
-            self.db.insert_parcel(
-                name, room, company, tracking
-            )
+            # 檢查包裹編號是否重複
+            if self.db.tracking_exists(tracking):
+                QMessageBox.warning(
+                    self,
+                    "重複登記",
+                    "此包裹編號已存在，請勿重複登記！"
+                )
+                return
+
+            self.db.insert_parcel(name, room, company, tracking)
+
 
         except Exception as e:
             QMessageBox.critical(
